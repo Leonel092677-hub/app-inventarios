@@ -22,6 +22,7 @@ class MovimientosPage extends StatelessWidget {
     return ListaTemplate(
       titulo: 'Movimientos',
       fab: FloatingActionButton.extended(
+        heroTag: 'fab-movimientos',
         onPressed: () => context.go('/movimientos/nuevo'),
         icon: const Icon(Icons.add),
         label: const Text('Registrar'),

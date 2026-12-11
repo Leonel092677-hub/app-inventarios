@@ -67,7 +67,7 @@ Future<void> _entrarComo(WidgetTester tester, String rol) async {
   await tester.enterText(
       find.byType(TextFormField).first, 'quien@inventarios.com');
   await tester.enterText(find.byType(TextFormField).last, 'clave-de-prueba');
-  await tester.tap(find.text('Ingresar'));
+  await tester.tap(find.text('Iniciar sesión'));
   await tester.pumpAndSettle();
 }
 
@@ -90,7 +90,7 @@ void main() {
     await tester.tap(find.text('Categorías').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('Nueva'), findsOneWidget);
+    expect(find.byType(FloatingActionButton), findsOneWidget);
     expect(find.byIcon(Icons.edit_outlined), findsWidgets);
     expect(find.byIcon(Icons.delete_outline), findsWidgets);
   });
@@ -104,7 +104,7 @@ void main() {
     // Ve la lista...
     expect(find.byType(ListTile), findsWidgets);
     // ...pero no los botones de crear, editar ni eliminar.
-    expect(find.text('Nueva'), findsNothing);
+    expect(find.byType(FloatingActionButton), findsNothing);
     expect(find.byIcon(Icons.edit_outlined), findsNothing);
     expect(find.byIcon(Icons.delete_outline), findsNothing);
   });
@@ -123,7 +123,7 @@ void main() {
     await tester.tap(find.text('Perfil').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('Bodeguero'), findsOneWidget);
+    expect(find.text('BODEGUERO'), findsOneWidget);
     expect(find.text('Quien Sea'), findsOneWidget);
   });
 }

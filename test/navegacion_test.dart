@@ -19,13 +19,13 @@ void main() {
       (tester) async {
     await _montar(tester);
 
-    expect(find.text('Inventario de bodega'), findsOneWidget);
+    expect(find.text('Inventarios'), findsOneWidget);
 
     await tester.enterText(
         find.byType(TextFormField).first, 'ana@inventarios.com');
     await tester.enterText(
         find.byType(TextFormField).last, 'clave-de-prueba');
-    await tester.tap(find.text('Ingresar'));
+    await tester.tap(find.text('Iniciar sesión'));
     await tester.pumpAndSettle();
 
     expect(find.text('Productos'), findsWidgets);
@@ -37,7 +37,7 @@ void main() {
     await tester.enterText(
         find.byType(TextFormField).first, 'ana@inventarios.com');
     await tester.enterText(find.byType(TextFormField).last, 'clave-de-prueba');
-    await tester.tap(find.text('Ingresar'));
+    await tester.tap(find.text('Iniciar sesión'));
     await tester.pumpAndSettle();
 
     for (final pestana in ['Categorías', 'Movimientos', 'Perfil']) {
@@ -63,13 +63,13 @@ void main() {
     await tester.enterText(
         find.byType(TextFormField).first, 'ana@inventarios.com');
     await tester.enterText(find.byType(TextFormField).last, 'clave-de-prueba');
-    await tester.tap(find.text('Ingresar'));
+    await tester.tap(find.text('Iniciar sesión'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Perfil').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('Administrador'), findsOneWidget);
+    expect(find.text('ADMIN'), findsOneWidget);
 
     // El boton esta al final de la lista: hay que llegar a el.
     await tester.dragUntilVisible(

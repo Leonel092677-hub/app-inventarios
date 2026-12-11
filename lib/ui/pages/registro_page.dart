@@ -64,27 +64,12 @@ class _RegistroPageState extends State<RegistroPage> {
               child: ListView(
                 padding: const EdgeInsets.all(Spacing.lg),
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(Spacing.md),
-                    decoration: BoxDecoration(
-                      color: esquema.primaryContainer,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.info_outline),
-                        const SizedBox(width: Spacing.sm),
-                        Expanded(
-                          child: Text(
-                            'Tu rol será BODEGUERO: podrás consultar todo y '
-                            'registrar movimientos.',
-                            style: texto.bodySmall,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: Spacing.lg),
+                  Text('Crear cuenta', style: texto.headlineSmall),
+                  const SizedBox(height: Spacing.xs),
+                  // La API no acepta el rol en el registro: toda cuenta
+                  // nueva nace como BODEGUERO, y el diseno lo avisa aqui.
+                  Text('Tu rol será BODEGUERO.', style: texto.bodySmall),
+                  const SizedBox(height: Spacing.xl),
                   AppTextField(
                     controlador: _nombre,
                     etiqueta: 'Nombre',
@@ -111,7 +96,7 @@ class _RegistroPageState extends State<RegistroPage> {
                     obscureText: _oculta,
                     decoration: InputDecoration(
                       labelText: 'Contraseña',
-                      helperText: 'Al menos 8 caracteres',
+                      helperText: 'Mínimo 8 caracteres.',
                       suffixIcon: IconButton(
                         icon: Icon(
                           _oculta
@@ -134,9 +119,19 @@ class _RegistroPageState extends State<RegistroPage> {
                   ],
                   const SizedBox(height: Spacing.xl),
                   AppButton(
-                    texto: 'Crear cuenta',
+                    texto: 'Registrarme',
                     cargando: sesion.cargando,
                     onPressed: _crear,
+                  ),
+                  const SizedBox(height: Spacing.md),
+                  TextButton(
+                    onPressed: sesion.cargando
+                        ? null
+                        : () {
+                            sesion.limpiarError();
+                            context.pop();
+                          },
+                    child: const Text('Ya tengo cuenta'),
                   ),
                 ],
               ),

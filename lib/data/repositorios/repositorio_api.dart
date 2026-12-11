@@ -61,7 +61,10 @@ class RepositorioApi implements InventarioRepository {
 
   @override
   Future<void> guardarCategoria(Categoria categoria) async {
-    final cuerpo = {'nombre': categoria.nombre};
+    final cuerpo = <String, dynamic>{
+      'nombre': categoria.nombre,
+      if (categoria.descripcion != null) 'descripcion': categoria.descripcion,
+    };
 
     if (categoria.id.isEmpty) {
       await _api.crear('/categorias', cuerpo);
@@ -89,6 +92,7 @@ class RepositorioApi implements InventarioRepository {
       'stockMinimo': producto.minimo,
       'unidad': producto.unidad,
       'ubicacion': producto.ubicacion,
+      'descripcion': producto.descripcion,
       'categoriaId': int.tryParse(producto.categoriaId) ?? 0,
     }..removeWhere((_, v) => v == null);
 
@@ -130,6 +134,7 @@ class RepositorioApi implements InventarioRepository {
         .map((f) => Categoria(
               id: '${f['id']}',
               nombre: f['nombre'] as String? ?? '',
+              descripcion: f['descripcion'] as String?,
             ))
         .toList();
     _categorias.add(_ultimasCategorias);
@@ -161,6 +166,7 @@ class RepositorioApi implements InventarioRepository {
       stock: (f['stock'] as num?)?.toInt() ?? 0,
       minimo: (f['stockMinimo'] as num?)?.toInt() ?? 0,
       ubicacion: f['ubicacion'] as String?,
+      descripcion: f['descripcion'] as String?,
     );
   }
 

@@ -9,31 +9,22 @@ import '../../estado/movimientos_provider.dart';
 import '../../estado/productos_provider.dart';
 import '../../estado/sesion_provider.dart';
 import '../../estado/tema_provider.dart';
+import '../molecules/dialogo_confirmar.dart';
 import '../templates/lista_template.dart';
 
 class PerfilPage extends StatelessWidget {
   const PerfilPage({super.key});
 
   Future<void> _salir(BuildContext context) async {
-    final confirmado = await showDialog<bool>(
-      context: context,
-      builder: (dialogo) => AlertDialog(
-        title: const Text('Cerrar sesión'),
-        content: const Text('Tendrás que volver a iniciar sesión para entrar.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogo, false),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogo, true),
-            child: const Text('Cerrar sesión'),
-          ),
-        ],
-      ),
+    final seguro = await confirmar(
+      context,
+      titulo: '¿Cerrar sesión?',
+      detalle: 'Tendrás que iniciar sesión de nuevo para continuar.',
+      aceptar: 'Cerrar sesión',
+      peligrosa: true,
     );
 
-    if (confirmado != true || !context.mounted) return;
+    if (!seguro || !context.mounted) return;
     context.read<SesionProvider>().salir();
     if (context.mounted) context.go('/login');
   }
@@ -85,7 +76,7 @@ class PerfilPage extends StatelessWidget {
                                 : Icons.inventory_2_outlined,
                             size: 18,
                           ),
-                          label: Text(usuario.rol.etiqueta),
+                          label: Text(usuario.rol.api),
                         ),
                       ],
                     ),
@@ -94,6 +85,13 @@ class PerfilPage extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: Spacing.md),
+          // El diseño pone cerrar sesión justo bajo la ficha del rol.
+          OutlinedButton.icon(
+            onPressed: () => _salir(context),
+            icon: const Icon(Icons.logout),
+            label: const Text('Cerrar sesión'),
+          ),
           const SizedBox(height: Spacing.sm),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Spacing.sm),
@@ -101,8 +99,8 @@ class PerfilPage extends StatelessWidget {
               esAdmin
                   ? 'Puedes crear, editar y eliminar categorías y productos, '
                       'y registrar movimientos.'
-                  : 'Puedes consultar todo el inventario y registrar '
-                      'movimientos. El catálogo lo administra un ADMIN.',
+                  : 'Puedes consultar todo y registrar movimientos. '
+                      'No puedes crear, editar ni eliminar.',
               style: texto.bodySmall,
             ),
           ),
@@ -153,17 +151,6 @@ class PerfilPage extends StatelessWidget {
                   ),
                 ],
               ),
-            ),
-          ),
-          const SizedBox(height: Spacing.lg),
-          Card(
-            child: ListTile(
-              leading: Icon(Icons.logout, color: esquema.error),
-              title: Text(
-                'Cerrar sesión',
-                style: TextStyle(color: esquema.error),
-              ),
-              onTap: () => _salir(context),
             ),
           ),
         ],
