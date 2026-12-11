@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/utils/texto.dart';
+import '../data/api/api_cliente.dart';
 import '../data/models/enums.dart';
 import '../data/models/producto.dart';
 import '../data/repositorios/inventario_repository.dart';
@@ -95,6 +96,9 @@ class ProductosProvider extends ChangeNotifier {
     try {
       await _repo.guardarProducto(producto);
       return null;
+    } on ApiError catch (e) {
+      // El mensaje del 409 de la API es el que debe leer el usuario.
+      return e.mensaje;
     } on StateError catch (e) {
       return e.message;
     } catch (_) {
@@ -106,6 +110,9 @@ class ProductosProvider extends ChangeNotifier {
     try {
       await _repo.eliminarProducto(id);
       return null;
+    } on ApiError catch (e) {
+      // El mensaje del 409 de la API es el que debe leer el usuario.
+      return e.mensaje;
     } on StateError catch (e) {
       return e.message;
     } catch (_) {

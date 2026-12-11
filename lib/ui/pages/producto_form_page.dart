@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/theme/spacing.dart';
-import '../../data/mock/mock_data.dart';
 import '../../data/models/producto.dart';
+import '../../estado/categorias_provider.dart';
 import '../../estado/productos_provider.dart';
 import '../atoms/app_button.dart';
 import '../atoms/app_text_field.dart';
@@ -66,15 +66,14 @@ class _ProductoFormPageState extends State<ProductoFormPage> {
     }
 
     final provider = context.read<ProductosProvider>();
-    final categoria =
-        categoriasDemo.firstWhere((c) => c.id == _categoriaId);
+    final categoria = context.read<CategoriasProvider>().porId(_categoriaId!);
 
     final error = await provider.guardar(Producto(
       id: widget.productoId ?? '',
       codigo: _codigo.text.trim().toUpperCase(),
       nombre: _nombre.text.trim(),
-      categoriaId: categoria.id,
-      categoriaNombre: categoria.nombre,
+      categoriaId: categoria?.id ?? _categoriaId!,
+      categoriaNombre: categoria?.nombre ?? '',
       unidad: _unidad.text.trim().isEmpty ? 'u' : _unidad.text.trim(),
       costo: double.tryParse(_costo.text.trim()) ?? 0,
       minimo: int.tryParse(_minimo.text.trim()) ?? 0,
@@ -88,7 +87,7 @@ class _ProductoFormPageState extends State<ProductoFormPage> {
       return;
     }
     showAppSnackBar(context, 'Producto guardado');
-    context.go('/inventario');
+    context.go('/productos');
   }
 
   @override
@@ -190,7 +189,7 @@ class _ProductoFormPageState extends State<ProductoFormPage> {
                           : null,
                     ),
                     items: [
-                      for (final c in categoriasDemo)
+                      for (final c in context.watch<CategoriasProvider>().todas)
                         DropdownMenuItem(value: c.id, child: Text(c.nombre)),
                     ],
                     onChanged: (v) => setState(() => _categoriaId = v),
@@ -210,7 +209,7 @@ class _ProductoFormPageState extends State<ProductoFormPage> {
                           showAppSnackBar(context, error, esError: true);
                         } else {
                           showAppSnackBar(context, 'Producto eliminado');
-                          context.go('/inventario');
+                          context.go('/productos');
                         }
                       },
                     ),

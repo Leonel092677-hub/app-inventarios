@@ -42,7 +42,7 @@ class _LoginPageState extends State<LoginPage>
 
     // El widget pudo desmontarse mientras la API respondía.
     if (!mounted || !entro) return;
-    context.go('/inventario');
+    context.go('/productos');
   }
 
   @override
@@ -136,6 +136,16 @@ class _LoginPageState extends State<LoginPage>
                                 texto: 'Ingresar',
                                 cargando: sesion.cargando,
                                 onPressed: _entrar,
+                              ),
+                              const SizedBox(height: Spacing.md),
+                              TextButton(
+                                onPressed: sesion.cargando
+                                    ? null
+                                    : () {
+                                        sesion.limpiarError();
+                                        context.push('/login/registro');
+                                      },
+                                child: const Text('Crear cuenta'),
                               ),
                             ],
                           ),

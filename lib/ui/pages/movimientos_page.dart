@@ -77,7 +77,7 @@ class MovimientosPage extends StatelessWidget {
                     itemBuilder: (_, i) => MovimientoCard(
                       movimiento: lista[i],
                       onTap: () =>
-                          context.go('/inventario/${lista[i].productoId}'),
+                          context.go('/productos/${lista[i].productoId}'),
                     ),
                   ),
           ),

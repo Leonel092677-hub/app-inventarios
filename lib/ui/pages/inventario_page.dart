@@ -6,6 +6,7 @@ import '../../core/theme/spacing.dart';
 import '../../core/utils/formatters.dart';
 import '../../data/models/enums.dart';
 import '../../estado/productos_provider.dart';
+import '../../estado/sesion_provider.dart';
 import '../../estado/tema_provider.dart';
 import '../molecules/search_field.dart';
 import '../organisms/estado_view.dart';
@@ -21,15 +22,19 @@ class InventarioPage extends StatelessWidget {
     final compacta = context.select<TemaProvider, bool>(
       (t) => t.listaCompacta,
     );
+    final puedeEditar = context.watch<SesionProvider>().puedeEditarCatalogo;
     final lista = productos.visibles;
 
     return ListaTemplate(
-      titulo: 'Inventario',
-      fab: FloatingActionButton.extended(
-        onPressed: () => context.go('/inventario/nuevo'),
-        icon: const Icon(Icons.add),
-        label: const Text('Agregar'),
-      ),
+      titulo: 'Productos',
+      // El BODEGUERO consulta el inventario, pero no lo modifica.
+      fab: puedeEditar
+          ? FloatingActionButton.extended(
+              onPressed: () => context.go('/productos/nuevo'),
+              icon: const Icon(Icons.add),
+              label: const Text('Agregar'),
+            )
+          : null,
       hijo: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -74,7 +79,7 @@ class InventarioPage extends StatelessWidget {
                   itemBuilder: (_, i) => ProductoCard(
                     producto: lista[i],
                     compacta: compacta,
-                    onTap: () => context.go('/inventario/${lista[i].id}'),
+                    onTap: () => context.go('/productos/${lista[i].id}'),
                   ),
                 ),
             },

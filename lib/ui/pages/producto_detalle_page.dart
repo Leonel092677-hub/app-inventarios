@@ -6,6 +6,7 @@ import '../../core/theme/spacing.dart';
 import '../../core/utils/formatters.dart';
 import '../../estado/movimientos_provider.dart';
 import '../../estado/productos_provider.dart';
+import '../../estado/sesion_provider.dart';
 import '../atoms/status_badge.dart';
 import '../organisms/estado_view.dart';
 import '../organisms/movimiento_card.dart';
@@ -36,11 +37,12 @@ class ProductoDetallePage extends StatelessWidget {
       appBar: AppBar(
         title: Text(producto.nombre),
         actions: [
-          IconButton(
-            tooltip: 'Editar',
-            icon: const Icon(Icons.edit_outlined),
-            onPressed: () => context.go('/inventario/$productoId/editar'),
-          ),
+          if (context.watch<SesionProvider>().puedeEditarCatalogo)
+            IconButton(
+              tooltip: 'Editar',
+              icon: const Icon(Icons.edit_outlined),
+              onPressed: () => context.go('/productos/$productoId/editar'),
+            ),
         ],
       ),
       body: SafeArea(
